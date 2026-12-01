@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e8e7;--card:#fafaf9;--ink:#1c1c1c;--mut:#7a7a78;--ln:#dcdcda;--lime:#c9e85b;--red:#d9534f;--dk:#1c1c1c;--dkt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#222;--ink:#f1f1ef;--mut:#9a9a97;--ln:#333;--dk:#f1f1ef;--dkt:#161616}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;font-size:14px}
+header{display:flex;gap:8px;align-items:center;padding:14px 18px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.logo{font-size:22px;font-weight:700;margin-right:6px}
+.tab{border:0;background:transparent;color:var(--ink);padding:9px 15px;border-radius:99px;font:inherit;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--dk);color:var(--dkt)}
+main{padding:8px 18px 60px;max-width:1200px;margin:auto}
+h1{font-size:34px;letter-spacing:-1.5px;margin:6px 0 4px;font-weight:600}
+.sub{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--card);border-radius:16px;padding:16px}
+.k{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}
+.n{font-size:34px;font-weight:500;letter-spacing:-1.5px;margin-top:8px}
+.n small{font-size:12px;color:var(--mut);letter-spacing:0;font-weight:400}
+.red{color:var(--red)}
+.btn{border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.dk{background:var(--dk);color:var(--dkt);border-color:var(--dk)}.btn.sm{padding:4px 10px;font-size:12px}
+input,select{font:inherit;padding:9px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.rings{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:6px}
+.ring{width:84px;flex:none;text-align:center;font-size:11px;color:var(--mut)}
+.ring i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;margin:0 auto 6px;font-style:normal;font-weight:500;color:var(--ink);font-size:13px;background:conic-gradient(var(--lime) calc(var(--p)*1%),var(--ln) 0);position:relative}
+.ring i:after{content:"";position:absolute;inset:6px;background:var(--card);border-radius:50%;z-index:0}.ring i b{position:relative;z-index:1;font-weight:500}
+.board{display:flex;gap:12px;overflow-x:auto;align-items:flex-start;padding-bottom:10px}
+.col{background:var(--card);border-radius:16px;padding:12px;min-width:220px;flex:1}
+.col h3{margin:0 0 10px;font-size:13px;display:flex;justify-content:space-between}
+.it{background:var(--bg);border-radius:12px;padding:10px;margin-bottom:8px}
+.it b{font-weight:500;display:block}.it span{font-size:12px;color:var(--mut)}
+.it .ac{display:flex;gap:4px;margin-top:8px;justify-content:space-between}
+.tag{display:inline-block;background:var(--lime);color:#1c1c1c;border-radius:6px;padding:2px 7px;font-size:11px}
+.late{background:#f6d6d4;color:#a3302b}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.slide{border-radius:12px;padding:28px;min-height:230px;display:flex;flex-direction:column;justify-content:center}
+.slide.d{background:#0d0d0d;color:#fff}.slide.l{background:#fff;color:#111;border:1px solid var(--ln)}
+.slide h2{font-size:30px;margin:0 0 8px;letter-spacing:-1px}
+.pv{background:#fff;color:#111;border-radius:12px;padding:18px;font-size:12px;line-height:1.5;white-space:pre-wrap;max-height:420px;overflow:auto}
+.cl{display:flex;gap:8px;padding:8px;border:1px solid var(--ln);border-radius:12px;margin-bottom:8px;font-size:12px;cursor:pointer}
+.mv{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln);gap:8px}
+.bar{height:6px;background:var(--ln);border-radius:9px;margin-top:10px}.bar i{display:block;height:100%;background:var(--lime);border-radius:9px}
+.empty{color:var(--mut);padding:20px;text-align:center}
+@media print{header,.row,.noprint{display:none!important}}
+</style></head><body>
+<header id="nav"></header><main id="app"></main>
+<script>
+const ET=["Planejamento","Roteiro","Captação","Edição","Design","Revisão do cliente","Aprovado"];
+const ST=["Novo lead","Primeiro contato","Reunião marcada","Proposta enviada","Fechado"];
+const CLA=[["Inadimplência","Multa de 2% e juros de 1% ao mês em caso de atraso; serviço pode ser suspenso."],["Controle de escopo","Mudanças relevantes viram nova demanda."],["Aprovação e revisões","Prazo de aprovação e limite de ajustes definidos no briefing."],["Renovação e cancelamento","Vigência inicial com aviso prévio de 30 dias para encerrar."],["Arquivos editáveis","Projetos abertos, timelines e presets não estão incluídos."],["Uso em portfólio","A CONTRATADA pode mostrar trechos do trabalho, salvo proibição."],["Confidencialidade","Informações e acessos recebidos são protegidos."],["Proteção de dados","Dados pessoais tratados conforme a LGPD."]];
+const dd=n=>{let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const money=v=>"R$ "+Number(v||0).toLocaleString("pt-BR");
+const seed=()=>({tab:"dash",
+dem:[{id:uid(),t:"Aftermovie casamento Ana & Léo",c:"Eventos",e:3,p:dd(-3)},{id:uid(),t:"Reels lançamento linha capilar",c:"Essenza",e:5,p:dd(4)},{id:uid(),t:"Post cuidado com os fios",c:"Essenza",e:5,p:dd(8)},{id:uid(),t:"Institucional Clínica Sorriso",c:"Sorriso",e:2,p:dd(10)},{id:uid(),t:"Roteiros do mês",c:"Sorriso",e:1,p:dd(6)},{id:uid(),t:"Pacote de stories",c:"Essenza",e:0,p:dd(12)}],
+leads:[{id:uid(),n:"Bruno Salles",emp:"Festival de Verão",v:48000,s:0},{id:uid(),n:"Rafael Nogueira",emp:"Operação Logística RN",v:38000,s:1},{id:uid(),n:"Camila Duarte",emp:"Essenza Perfumes",v:22000,s:2},{id:uid(),n:"Fernando Melo",emp:"Frota Sul Transportes",v:18500,s:3},{id:uid(),n:"Clínica Sorriso",emp:"Clínica Sorriso Odontologia",v:4200,s:4}],
+props:[],ctr:[],
+fin:[{id:uid(),d:"Mensalidade Clínica Sorriso",v:4200,t:"in",ok:1},{id:uid(),d:"Entrada projeto Essenza",v:3500,t:"in",ok:1},{id:uid(),d:"Aftermovie casamento",v:5800,t:"in",ok:0},{id:uid(),d:"Aluguel de equipamento",v:1400,t:"out",ok:1},{id:uid(),d:"Assinaturas de software",v:690,t:"out",ok:1},{id:uid(),d:"Freelancer de edição",v:2400,t:"in",ok:0}],meta:20000});
+let S;try{S=JSON.parse(localStorage.getItem("studioos"))}catch(e){}
+if(!S)S=seed();
+const save=()=>{try{localStorage.setItem("studioos",JSON.stringify(S))}catch(e){}};
+const TABS=[["dash","Dashboard"],["dem","Demandas"],["apr","Aprovação"],["crm","CRM"],["prop","Propostas"],["ctr","Contratos"],["fin","Financeiro"],["orc","Orçamento"],["bri","Briefing"],["pro","Prospecção"],["fup","Follow-up"]];
+const late=d=>d.e<6&&d.p<dd(0);
+let selP=null,selC=null;
+function head(t,s){return `<h1>${t}</h1><p class="sub">${s}</p>`}
+function V_dash(){const T=S.dem.length,en=S.dem.filter(d=>d.e==6).length,at=S.dem.filter(late).length,ag=S.dem.filter(d=>d.e==5).length;
+const k=(a,b,c,x)=>`<div class="card"><div class="k">${a}</div><div class="n ${x||""}">${b} <small>${c}</small></div></div>`;
+return head("Resumo da produção","Abra o dia sabendo o que entregar, o que está atrasado e o que está parado com o cliente.")+
+`<div class="grid">${k("Entregas no período",T,"demandas")}${k("Entregues",en,T?Math.round(en/T*100)+"% concluídas":"")}${k("Pendentes",T-en,"a entregar")}${k("Atrasadas",at,"precisam de atenção",at?"red":"")}${k("Aguardando cliente",ag,"em análise")}</div>
+<div class="card" style="margin-top:12px"><div class="k">Visão por etapas</div><div class="rings">${ET.map((e,i)=>{const p=T?Math.round(S.dem.filter(d=>d.e>i).length/T*100):0;return `<div class="ring"><i style="--p:${p}"><b>${p}%</b></i>${e}</div>`}).join("")}</div></div>`}
+function V_dem(){return head("Todas as demandas","Cada cliente com o seu quadro e as etapas da produção.")+
+`<div class="row"><input id="dt" placeholder="Nova demanda"><input id="dc" placeholder="Cliente" style="width:130px"><input id="dp" type="date" value="${dd(7)}"><button class="btn dk" data-a="addDem">+ Nova demanda</button><select id="fc"><option value="">Todos os clientes</option>${[...new Set(S.dem.map(d=>d.c))].map(c=>`<option ${S.fc==c?"selected":""}>${c}</option>`).join("")}</select><button class="btn ${S.fl?"dk":""}" data-a="fl">Só atrasadas</button></div>
+<div class="board">${ET.map((e,i)=>{const L=S.dem.filter(d=>d.e==i&&(!S.fc||d.c==S.fc)&&(!S.fl||late(d)));return `<div class="col"><h3>${e}<span>${L.length}</span></h3>${L.map(d=>`<div class="it"><b>${d.t}</b><span>${d.c}</span> ${late(d)?`<span class="tag late">${d.p.split("-").reverse().slice(0,2).join("/")}</span>`:`<span>· ${d.p.split("-").reverse().slice(0,2).join("/")}</span>`}<div class="ac"><button class="btn sm" data-a="dm" data-i="${d.id}" data-n="-1">◀</button><button class="btn sm" data-a="dx" data-i="${d.id}">✕</button><button class="btn sm" data-a="dm" data-i="${d.id}" data-n="1">▶</button></div></div>`).join("")}</div>`}).join("")}</div>`}
+function V_apr(){const L=S.dem.filter(d=>d.e==5);const A=S.dem.filter(d=>d.e==6);
+return head("Aprovação pelo link, sem login","O cliente abre no celular, assiste e aprova ou pede ajuste com um clique.")+
+`<div class="card" style="margin-bottom:12px"><b>Link do cliente:</b> use Compartilhar → Copiar link neste artefato e acrescente <b>#aprovacao</b> no final. O cliente vê só esta fila e as decisões chegam aqui automaticamente.<br><span class="k">Aguardando ${L.length} · Aprovados ${A.length}</span></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${L.length?L.map(d=>`<div class="card"><b>${d.t}</b><p class="sub" style="margin:4px 0 14px">${d.c} · entrega ${d.p.split("-").reverse().slice(0,2).join("/")}</p><div class="row" style="margin:0"><button class="btn" data-a="dm2" data-i="${d.id}" data-n="3">Pedir ajustes</button><button class="btn dk" data-a="dm2" data-i="${d.id}" data-n="6">Aprovar</button></div></div>`).join(""):`<div class="empty">Nada aguardando cliente. Mova uma demanda para "Revisão do cliente".</div>`}</div>`}
+function V_crm(){const O=S.leads.filter(l=>l.s<4),F=S.leads.filter(l=>l.s==4),pot=O.reduce((a,l)=>a+l.v,0),fe=F.reduce((a,l)=>a+l.v,0);
+const k=(a,b)=>`<div class="card"><div class="k">${a}</div><div class="n">${b}</div></div>`;
+return head("Funil comercial","Cada contato vira uma oportunidade no funil, com valor e responsável.")+
+`<div class="grid">${k("Potencial em aberto",money(pot))}${k("Fechado / ganho",money(fe))}${k("Ticket médio",money(F.length?fe/F.length:0))}${k("Leads",S.leads.length)}</div>
+<div class="row"><input id="ln" placeholder="Nome do contato"><input id="le" placeholder="Empresa"><input id="lv" type="number" placeholder="Valor" style="width:110px"><button class="btn dk" data-a="addLead">+ Novo lead</button></div>
+<div class="board">${ST.map((s,i)=>{const L=S.leads.filter(l=>l.s==i);return `<div class="col"><h3>${s}<span>${money(L.reduce((a,l)=>a+l.v,0))}</span></h3>${L.map(l=>`<div class="it"><b>${l.n}</b><span>${l.emp}</span><br><b>${money(l.v)}</b><div class="ac"><button class="btn sm" data-a="lm" data-i="${l.id}" data-n="-1">◀</button>${i>=2&&i<4?`<button class="btn sm" data-a="mkProp" data-i="${l.id}">Proposta</button>`:""}<button class="btn sm" data-a="lm" data-i="${l.id}" data-n="1">▶</button></div></div>`).join("")}</div>`}).join("")}</div>`}
+function V_prop(){const p=S.props.find(x=>x.id==selP)||S.props[0];
+const list=`<div class="card">${S.props.length?S.props.map(x=>`<div class="cl" data-a="selP" data-i="${x.id}"><b>${x.cliente}</b><span style="margin-left:auto">${money(x.valor)} · ${x.st}</span></div>`).join(""):`<div class="empty">Nenhuma proposta. Crie abaixo ou gere a partir de um lead no CRM.</div>`}
+<div class="row"><input id="pc" placeholder="Cliente"><input id="pv" type="number" placeholder="Valor" style="width:110px"><button class="btn dk" data-a="addProp">+ Proposta</button></div></div>`;
+let ed="";if(p){selP=p.id;ed=`<div class="two" style="margin-top:12px"><div class="card"><div class="k">Editar</div><div class="row"><input data-f="cliente" data-i="${p.id}" value="${p.cliente}"><input data-f="valor" type="number" data-i="${p.id}" value="${p.valor}" style="width:110px"></div><div class="row"><select data-f="pacote" data-i="${p.id}">${["Gerenciamento mensal","Pacote vídeo + design","Projeto avulso"].map(o=>`<option ${p.pacote==o?"selected":""}>${o}</option>`).join("")}</select><select data-f="tema" data-i="${p.id}"><option value="d" ${p.tema=="d"?"selected":""}>Dark Premium</option><option value="l" ${p.tema=="l"?"selected":""}>Minimal Light</option></select><select data-f="st" data-i="${p.id}">${["Rascunho","Enviada","Aceita"].map(o=>`<option ${p.st==o?"selected":""}>${o}</option>`).join("")}</select></div><div class="row"><button class="btn dk" data-a="mkCtr" data-i="${p.id}">Gerar contrato</button><button class="btn" data-a="print">Baixar PDF</button><button class="btn" data-a="px" data-i="${p.id}">Excluir</button></div></div>
+<div class="slide ${p.tema}"><div class="k" style="opacity:.6">Proposta comercial</div><h2>${p.cliente}</h2><div>${p.pacote}</div><div style="margin-top:14px;font-size:22px">Investimento ${money(p.valor)}/mês</div></div></div>`}
+return head("Gerador de propostas","Uma apresentação com a cara da sua marca, com pacotes e investimento.")+list+ed}
+function ctrText(c){const on=CLA.filter((x,i)=>c.cl[i]);return `CONTRATO DE PRESTAÇÃO DE SERVIÇOS\n\nCONTRATADA: Studio OS, representada por seu responsável.\nCONTRATANTE: ${c.cliente}.\n\nOBJETO: ${c.pacote}.\nVALOR: ${money(c.valor)} mensais.\n\n${on.map((x,i)=>`CLÁUSULA ${i+1}ª — ${x[0].toUpperCase()}. ${x[1]}`).join("\n\n")}\n\nModelo-base, sem substituir revisão jurídica.\n\n______________________    ______________________\nCONTRATADA                CONTRATANTE`}
+function V_ctr(){const c=S.ctr.find(x=>x.id==selC)||S.ctr[0];
+if(!c)return head("Gerador de contratos","O contrato já sai preenchido com os dados do cliente, os valores e o escopo.")+`<div class="card empty">Nenhum contrato. Abra uma proposta e clique em "Gerar contrato".</div>`;
+selC=c.id;return head("Gerador de contratos","O contrato já sai preenchido com os dados do cliente, os valores e o escopo.")+
+`<div class="row">${S.ctr.map(x=>`<button class="tab ${x.id==c.id?"on":""}" data-a="selC" data-i="${x.id}">${x.cliente}</button>`).join("")}</div>
+<div class="two"><div class="card"><div class="row" style="margin-top:0"><select data-cf="st" data-i="${c.id}">${["Rascunho","Assinado"].map(o=>`<option ${c.st==o?"selected":""}>${o}</option>`).join("")}</select><button class="btn dk" data-a="toFin" data-i="${c.id}">Ver no Financeiro</button></div>${CLA.map((x,i)=>`<label class="cl"><input type="checkbox" data-ck="${i}" data-i="${c.id}" ${c.cl[i]?"checked":""}><span><b>${x[0]}</b><br>${x[1]}</span></label>`).join("")}</div>
+<div><div class="row" style="margin-top:0"><button class="btn" data-a="copyC" data-i="${c.id}">Copiar texto</button><button class="btn dk" data-a="print">Salvar em PDF</button></div><div class="pv">${ctrText(c)}</div></div></div>`}
+function V_fin(){const I=S.fin.filter(f=>f.t=="in"&&f.ok).reduce((a,f)=>a+f.v,0),O=S.fin.filter(f=>f.t=="out"&&f.ok).reduce((a,f)=>a+f.v,0),R=S.fin.filter(f=>f.t=="in"&&!f.ok).reduce((a,f)=>a+f.v,0);
+const k=(a,b,c)=>`<div class="card"><div class="k">${a}</div><div class="n">${money(b)}</div><span class="sub">${c}</span></div>`;const pc=Math.min(100,Math.round(I/S.meta*100));
+return head("Financeiro","Veja o que entrou, o que saiu e o que falta receber.")+
+`<div class="grid">${k("Entradas recebidas",I,"no caixa")}${k("Despesas pagas",O,I?Math.round(O/I*100)+"% do recebido":"")}${k("Resultado do mês",I-O,"")}${k("A receber",R,"pendentes")}</div>
+<div class="row"><input id="fd" placeholder="Descrição"><input id="fv" type="number" placeholder="Valor" style="width:110px"><button class="btn dk" data-a="addF" data-t="in">+ Entrada</button><button class="btn" data-a="addF" data-t="out">+ Despesa</button></div>
+<div class="two"><div class="card"><div class="k">Movimentações</div>${S.fin.map(f=>`<div class="mv"><span>${f.t=="in"?"↗":"↘"} ${f.d}</span><span><b>${money(f.v)}</b> <button class="btn sm" data-a="ft" data-i="${f.id}">${f.ok?(f.t=="in"?"Recebido":"Pago"):(f.t=="in"?"A receber":"A pagar")}</button> <button class="btn sm" data-a="fx" data-i="${f.id}">✕</button></span></div>`).join("")}</div>
+<div class="card"><div class="k">Meta do mês</div><div class="n">${money(S.meta)}</div><div class="bar"><i style="width:${pc}%"></i></div><p class="sub">${pc}% · faltam ${money(Math.max(0,S.meta-I))}</p><input id="meta" type="number" value="${S.meta}" style="width:130px"></div></div>`}
+const V={dash:V_dash,dem:V_dem,apr:V_apr,crm:V_crm,prop:V_prop,ctr:V_ctr,fin:V_fin,orc:V_orc,bri:V_bri,pro:V_pro,fup:V_fup};
+function render(){if(CLIENT)return clientRender();sync();document.getElementById("nav").innerHTML=`<span class="logo">✳</span>`+TABS.map(t=>`<button class="tab ${S.tab==t[0]?"on":""}" data-a="tab" data-i="${t[0]}">${t[1]}</button>`).join("");document.getElementById("app").innerHTML=V[S.tab]();save()}
+const val=id=>document.getElementById(id).value.trim();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,i=b.dataset.i,n=+b.dataset.n;
+const f=(arr)=>S[arr].find(x=>x.id==i);
+if(a=="tab")S.tab=i;
+else if(a=="addDem"){if(!val("dt"))return;S.dem.push({id:uid(),t:val("dt"),c:val("dc")||"Sem cliente",e:0,p:val("dp")})}
+else if(a=="dm"){const d=f("dem");d.e=Math.max(0,Math.min(6,d.e+n))}
+else if(a=="dm2"){f("dem").e=n}
+else if(a=="dx")S.dem=S.dem.filter(x=>x.id!=i);
+else if(a=="fl")S.fl=!S.fl;
+else if(a=="copy"||a=="copyC"){const x=a=="copy"?b.dataset.x:ctrText(f("ctr"));try{navigator.clipboard.writeText(x);b.textContent="Copiado ✓"}catch(er){b.textContent="Copie manualmente"}return}
+else if(a=="addLead"){if(!val("ln"))return;S.leads.push({id:uid(),n:val("ln"),emp:val("le"),v:+val("lv")||0,s:0})}
+else if(a=="lm"){const l=f("leads");l.s=Math.max(0,Math.min(4,l.s+n))}
+else if(a=="mkProp"){const l=f("leads");const p={id:uid(),cliente:l.emp||l.n,valor:l.v,pacote:"Gerenciamento mensal",tema:"d",st:"Rascunho"};S.props.push(p);selP=p.id;S.tab="prop"}
+else if(a=="addProp"){if(!val("pc"))return;const p={id:uid(),cliente:val("pc"),valor:+val("pv")||0,pacote:"Gerenciamento mensal",tema:"d",st:"Rascunho"};S.props.push(p);selP=p.id}
+else if(a=="selP")selP=i;else if(a=="selC")selC=i;
+else if(a=="px"){S.props=S.props.filter(x=>x.id!=i);selP=null}
+else if(a=="print"){try{window.print()}catch(er){}return}
+else if(a=="mkCtr"){const p=f("props");const c={id:uid(),cliente:p.cliente,valor:p.valor,pacote:p.pacote,st:"Rascunho",cl:CLA.map(()=>1)};S.ctr.push(c);selC=c.id;S.tab="ctr"}
+else if(a=="toFin"){const c=f("ctr");S.fin.push({id:uid(),d:"Contrato — "+c.cliente,v:c.valor,t:"in",ok:0});S.tab="fin"}
+else if(a=="addF"){if(!val("fd"))return;S.fin.push({id:uid(),d:val("fd"),v:+val("fv")||0,t:b.dataset.t,ok:0})}
+else if(a=="ft"){const x=f("fin");x.ok=x.ok?0:1}
+else if(a=="fx")S.fin=S.fin.filter(x=>x.id!=i);
+else if(a=="pick"){S.f=S.f||{};S.f[b.dataset.k]=b.dataset.v}
+else if(a=="cp"){try{navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent="Copiado ✓"}catch(er){}return}
+else if(a=="orcProp"){const c=orcCalc();const p={id:uid(),cliente:F("on"),valor:Math.round(c.sug),pacote:"Gerenciamento mensal",tema:"d",st:"Rascunho"};S.props.push(p);selP=p.id;S.tab="prop"}
+render()});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.dataset.f){const p=S.props.find(x=>x.id==t.dataset.i);p[t.dataset.f]=t.dataset.f=="valor"?+t.value:t.value;render()}
+else if(t.dataset.cf){S.ctr.find(x=>x.id==t.dataset.i).st=t.value;save()}
+else if(t.dataset.ck!==undefined){S.ctr.find(x=>x.id==t.dataset.i).cl[+t.dataset.ck]=t.checked?1:0;render()}
+else if(t.id=="fc"){S.fc=t.value;render()}
+else if(t.id=="meta"){S.meta=+t.value||0;render()}});
+const CLIENT=location.hash=="#aprovacao";let DB=null,PEND=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function clientRender(){document.getElementById("nav").innerHTML=`<span class="logo">✳</span><b>Aprovação de conteúdo</b>`;
+document.getElementById("app").innerHTML=head("Aprovação de conteúdo","Veja cada entrega e aprove ou peça ajustes com um clique.")+(!DB?`<div class="card empty">Conectando… se não carregar, entre no claude.ai e abra o link de novo.</div>`:PEND.length?`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${PEND.map(p=>`<div class="card"><b>${esc(p.t)}</b><p class="sub" style="margin:4px 0 14px">${esc(p.c)} · entrega ${esc(p.p).split("-").reverse().slice(0,2).join("/")}</p><div class="row" style="margin:0"><button class="btn" data-d="adjust" data-i="${esc(p.id)}">Pedir ajustes</button><button class="btn dk" data-d="approved" data-i="${esc(p.id)}">Aprovar</button></div></div>`).join("")}</div>`:`<div class="card empty">Tudo em dia. Nenhuma entrega aguardando você.</div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b||!DB)return;b.disabled=true;DB.doc("approvals/"+b.dataset.i).update({status:b.dataset.d}).catch(()=>{b.disabled=false})});
+function sync(){if(!DB||CLIENT)return;S.sy=S.sy||[];
+S.dem.filter(d=>d.e==5&&!S.sy.includes(d.id)).forEach(d=>{S.sy.push(d.id);DB.doc("approvals/"+d.id).set({t:d.t,c:d.c,p:d.p,status:"pending"}).catch(()=>{})});
+S.sy.filter(i=>!S.dem.some(d=>d.id==i&&d.e==5)).forEach(i=>{DB.doc("approvals/"+i).delete().catch(()=>{});S.sy=S.sy.filter(x=>x!=i)})}
+async function initDB(){try{if(!window.claude)return;DB=await claude.use("db");if(!DB)return;
+DB.collection("approvals").onSnapshot(s=>{if(CLIENT){PEND=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.status=="pending");clientRender();return}
+let ch=0;s.docs.forEach(d=>{const x=d.data(),m=S.dem.find(q=>q.id==d.id);if(m&&x.status&&x.status!="pending"){m.e=x.status=="approved"?6:3;ch=1;S.sy=(S.sy||[]).filter(i=>i!=d.id);DB.doc("approvals/"+d.id).delete().catch(()=>{})}});
+if(ch)render();else sync()},()=>{});
+if(CLIENT)clientRender();else sync()}catch(e){}}
+const DEF={od:1,ov:800,oh:12,op:70,oe:570,om:30,on:'Conteúdo mensal — Cliente ABC',fs:'sumiu',fn:'Carlos',fv:'Gerenciamento completo',pc:'whatsapp',pe:'Restaurante ABC',pp:'Mariana',po:'vocês postam bastante foto dos pratos, mas ainda usam pouco vídeo',bt:'Conteúdo mensal',bc:'Empresa ABC',bp:'Conteúdo mensal — Setembro',bk:'Mariana',bo:'Gerar autoridade e criar constância nas redes sociais.',bu:'Empresários da região',bq:4,bd:'Até 60 segundos',br:''};
+const F=k=>(S.f&&S.f[k]!==undefined)?S.f[k]:DEF[k];
+const fm=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const inp=(k,l,t)=>`<label class='k' style='display:block;margin-bottom:10px'>${l}<input data-k='${k}' type='${t||'text'}' value='${esc(F(k))}' style='width:100%;margin-top:4px'></label>`;
+const pick=(k,v,t,d)=>`<div class='cl' data-a='pick' data-k='${k}' data-v='${v}' style='${F(k)==v?'border-color:#9bbf2a;background:#c9e85b33':''}'><span><b>${t}</b><br>${d}</span></div>`;
+const dark=(a,b,c)=>`<div class='slide d' style='min-height:0;margin-bottom:10px;padding:18px'><div class='k' style='color:#c9e85b'>${a}</div><h2 style='font-size:24px;margin:6px 0'>${b}</h2><div style='opacity:.7;font-size:12px'>${c||''}</div></div>`;
+const msg=(t,x)=>`<div class='card' style='margin-bottom:10px'><div class='k'>${t}</div><p style='white-space:pre-wrap;font-size:13px'>${esc(x)}</p><button class='btn dk sm' data-a='cp'>Copiar mensagem</button></div>`;
+const two=(l,r)=>`<div class='two'><div class='card'>${l}</div><div id='res'>${r}</div></div>`;
+function orcCalc(){const n=k=>+F(k)||0,pr=n('od')*n('ov'),po=n('oh')*n('op'),ex=n('oe'),c=pr+po+ex,sug=c*(1+n('om')/100);return{pr,po,ex,c,min:c*1.15,sug,pre:sug*1.15,m:n('om')}}
+function r_orc(){const c=orcCalc();const bx=(a,v,x)=>`<div class='card' style='margin-bottom:8px;${x?'border:1px solid #9bbf2a':''}'><div class='k'>${a}</div><b style='font-size:20px'>${fm(v)}</b></div>`;
+return dark('Resultado do projeto','Custo estimado '+fm(c.c),'Valor para cobrir o trabalho e os custos informados.')+bx('Valor mínimo',c.min)+bx('Valor sugerido · margem '+c.m+'%',c.sug,1)+bx('Valor premium · +15% extra',c.pre)+`<button class='btn dk' data-a='orcProp' style='width:100%;margin-bottom:10px'>Usar este valor na proposta →</button><div class='card'><div class='k'>Como chegamos aqui</div><div class='mv'><span>Produção</span><b>${fm(c.pr)}</b></div><div class='mv'><span>Pós-produção</span><b>${fm(c.po)}</b></div><div class='mv'><span>Custos externos</span><b>${fm(c.ex)}</b></div></div>`}
+function V_orc(){return head('Calculadora de Orçamento','Entenda custos, tempo e margem antes de definir o valor do projeto.')+two(inp('on','Nome do projeto')+inp('od','Quantidade de diárias','number')+inp('ov','Valor da diária (R$)','number')+inp('oh','Horas de pós-produção','number')+inp('op','Valor da hora (R$)','number')+inp('oe','Custos externos (R$)','number')+inp('om','Margem desejada (%)','number'),r_orc())}
+const FU={sumiu:['Enviei a proposta e o cliente sumiu','Apresentou os valores e não recebeu resposta.','Retome sem cobrar.','Volte ao contexto e facilite uma resposta curta.','Conseguiu avaliar a proposta? Se fizer sentido, posso ajustar algo.','Imagino que a semana esteja corrida. Ficou alguma dúvida que eu possa ajudar?'],analisar:['O cliente disse que iria analisar','Demonstrou interesse, mas pediu tempo para avaliar.','Dê espaço, mas marque um próximo passo.','Pergunte se surgiu alguma dúvida durante a análise.','Você comentou que iria analisar. Posso esclarecer algum ponto?','Passando só para saber se surgiu alguma dúvida durante a análise.'],aprov:['Precisa de aprovação interna','A decisão depende de sócio, diretoria ou financeiro.','Facilite a decisão de quem não participou.','Ofereça um resumo curto para circular internamente.','Quem precisa aprovar tem alguma dúvida? Posso preparar um resumo para facilitar.','Se ajudar, posso mandar um resumo curto para apresentar internamente.'],alto:['O cliente achou o valor alto','A objeção principal ficou no investimento.','Não ofereça desconto imediatamente.','Primeiro entenda o que deixou o cliente inseguro: orçamento, prioridade ou percepção de valor.','Antes de pensar em reduzir valor, queria entender se o formato apresentado ainda faz sentido ou se deveríamos rever o escopo.','Se o investimento for o ponto principal, podemos olhar juntos a estrutura e ver um formato que faça mais sentido.'],depois:['O cliente pediu para falar mais pra frente','Demonstrou interesse, mas pediu para retomar depois.','Respeite o prazo e retome com contexto.','Volte no combinado, lembrando o que foi conversado.','Combinamos de retomar mais para frente. Esse seria um bom momento?','Só passando para saber se agora é um bom momento para conversarmos.'],semresp:['Já fiz follow-up e continuo sem resposta','Você já enviou mensagem depois da proposta.','Faça um encerramento educado.','Deixe a porta aberta sem insistir.','Como não tive retorno, vou encerrar por aqui por enquanto. Se voltar a fazer sentido, é só me chamar.','Fico à disposição por aqui para quando for um bom momento para vocês.']};
+function r_fup(){const s=FU[F('fs')],n=F('fn'),v=F('fv');return dark('Recomendação',s[2],s[3])+msg('Mais direta',`Oi, ${n}! Queria retomar nossa conversa sobre ${v}. ${s[4]}`)+msg('Mais leve',`Oi, ${n}! Tudo bem? Fiquei pensando na nossa conversa sobre ${v}. ${s[5]}`)}
+function V_fup(){return head('Gerador de Follow-up','Tenha uma direção para retomar negociações de acordo com cada situação.')+two(`<div class='k' style='margin-bottom:8px'>01 · O que aconteceu?</div>`+Object.keys(FU).map(k=>pick('fs',k,FU[k][0],FU[k][1])).join('')+inp('fn','Nome do cliente')+inp('fv','Serviço ou proposta'),r_fup())}
+const CN={whatsapp:['WhatsApp','Use quando já tiver o número por indicação, site ou contato público.'],instagram:['Instagram Direct','Abordagem curta, natural e contextual.'],email:['E-mail','Abordagem um pouco mais completa e profissional.'],linkedin:['LinkedIn','Funciona melhor com mensagem objetiva e foco no negócio.']};
+function r_pro(){const e=F('pe'),p=F('pp'),o=F('po'),c=F('pc'),pre=c=='email'?`Assunto: Uma ideia de vídeo para ${e}\n\n`:'';return dark('Antes de enviar','Boa base para abordar.','Você já tem um motivo específico para iniciar a conversa · '+CN[c][0])+msg('Mais natural',`${pre}Oi, ${p}! Tudo bem? Estava olhando o trabalho da ${e} e percebi uma coisa: ${o}. Achei que existe uma oportunidade legal de explorar conteúdo em vídeo. Posso te explicar rapidinho o que pensei?`)+msg('Mais direta',`${pre}Oi, ${p}! Tudo bem? Trabalho com produção audiovisual e estava conhecendo melhor a ${e}. Vi que ${o}. Pensei em uma ideia para vocês. Posso te explicar rapidinho?`)}
+function V_pro(){return head('Gerador de Prospecção','Crie abordagens mais contextualizadas para possíveis clientes.')+two(`<div class='k' style='margin-bottom:8px'>01 · Onde você vai abordar?</div>`+Object.keys(CN).map(k=>pick('pc',k,CN[k][0],CN[k][1])).join('')+inp('pe','Empresa')+inp('pp','Nome da pessoa')+inp('po','O que você observou no negócio'),r_pro())}
+const BT={'Conteúdo mensal':'Conteúdo recorrente e redes sociais.','Evento':'Afters, palestras, entrevistas e cobertura.','Institucional':'Apresentação de empresa, marca ou estrutura.','Produto':'Demonstração, lançamento ou campanha.','Depoimento':'Case, cliente, entrevista ou prova social.','Outro':'Briefing base para projetos personalizados.'};
+function r_bri(){const t=`BRIEFING DE PRODUÇÃO — ${F('bt')}\n\nCliente: ${F('bc')}\nProjeto: ${F('bp')}\nContato: ${F('bk')}\n\nOBJETIVO\n${F('bo')}\nPúblico: ${F('bu')}\n\nCONTEÚDO\n• Quantidade de vídeos: ${F('bq')}\n• Duração média: ${F('bd')}\n\nDIREÇÃO CRIATIVA\nReferências: ${F('br')||'Não informado'}`;return dark('Briefing de produção',esc(F('bp')),esc(F('bc')))+`<div class='pv'>${esc(t)}</div><button class='btn dk sm' data-a='cp' style='margin-top:10px'>Copiar briefing</button>`}
+function V_bri(){return head('Gerador de Briefing','Organize as informações do projeto antes de começar a produção.')+two(`<div class='k' style='margin-bottom:8px'>01 · Qual é o tipo de projeto?</div>`+Object.keys(BT).map(k=>pick('bt',k,k,BT[k])).join('')+inp('bc','Nome do cliente')+inp('bp','Nome do projeto')+inp('bk','Contato')+inp('bo','Objetivo')+inp('bu','Público')+inp('bq','Quantidade de vídeos','number')+inp('bd','Duração média')+inp('br','Referências'),r_bri())}
+const RES={orc:r_orc,fup:r_fup,pro:r_pro,bri:r_bri};
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.k||!RES[S.tab])return;S.f=S.f||{};S.f[t.dataset.k]=t.value;document.getElementById('res').innerHTML=RES[S.tab]();save()});
+render();initDB();
+</script></body></html>
